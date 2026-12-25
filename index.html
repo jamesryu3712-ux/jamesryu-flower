@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>봄결 · 망원동 작은 꽃집</title>
+<meta name="description" content="망원동 골목의 작은 꽃집 봄결. 제철 꽃을 한 다발씩 묶어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fbf5ea;
+    --card: #fffbf3;
+    --ink: #4a3b36;
+    --soft: #7d6b63;
+    --rose: #a85465;
+    --line: #eaddca;
+    --hand: "Gaegu", "Nanum Pen Script", cursive;
+    --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.8;
+    word-break: keep-all;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--hand); font-weight: 700; line-height: 1.3; }
+  h1 { font-size: clamp(4rem, 13vw, 6.5rem); color: var(--rose); }
+  h2 { font-size: clamp(2.2rem, 6vw, 3rem); text-align: center; margin-bottom: 40px; }
+  h3 { font-size: 1.8rem; }
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+
+  /* 첫 화면 */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding-top: 72px;
+    padding-bottom: 88px;
+  }
+  .hero svg { width: 100%; height: auto; max-width: 420px; justify-self: center; }
+  .where { color: var(--soft); }
+  .intro { margin: 20px 0 28px; max-width: 24em; }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    margin-bottom: 20px;
+    font-size: .95rem;
+  }
+  .status::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #b9aba0;
+  }
+  .status.open { border-color: var(--rose); color: var(--rose); }
+  .status.open::before { background: var(--rose); }
+
+  .btn {
+    display: inline-block;
+    background: var(--rose);
+    color: #fffaf2;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+  }
+  .btn:hover { filter: brightness(.93); }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  /* 꽃다발 */
+  .bouquets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; }
+  .bouquets li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 32px 20px;
+    text-align: center;
+  }
+  .bouquets svg { width: 150px; height: 180px; margin-bottom: 12px; }
+  .price { color: var(--rose); font-size: 1.1rem; }
+
+  /* 안내 */
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .info h3 { margin-bottom: 12px; }
+  dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  dd { text-align: right; }
+  .order { text-align: center; }
+  .order p { margin-bottom: 28px; }
+
+  footer { text-align: center; color: var(--soft); font-size: .9rem; padding: 48px 24px; border-top: 1px solid var(--line); }
+
+  /* 휴대폰에서는 아래에 전화 버튼 고정 */
+  .call-bar { display: none; }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; padding-bottom: 88px; }
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 40px; padding-bottom: 64px; gap: 16px; }
+    .hero svg { order: -1; max-width: 300px; }
+    .intro { margin-left: auto; margin-right: auto; }
+    .hero .btn { display: none; }
+    section { padding: 64px 0; }
+    .bouquets, .info { grid-template-columns: 1fr; }
+    .call-bar {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(251, 245, 234, .96);
+      border-top: 1px solid var(--line);
+    }
+    .call-bar .btn { display: block; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 그림에서 되풀이해 쓰는 꽃 조각 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="rose">
+      <circle r="26" fill="#c9707f"/>
+      <path d="M-22-6C-18-24 14-28 23-8C12-17-8-17-22-6Z" fill="#dc929c"/>
+      <path d="M-23 7C-12 27 17 25 24 3C14 18-9 20-23 7Z" fill="#b45a6a"/>
+      <path d="M-13 3C-16-12 6-19 13-6C18 6 4 15-5 9C-12 4-6-7 2-5C7-3 7 3 2 4" fill="none" stroke="#8f3f50" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g id="tulip">
+      <path d="M-19-18C-22 8-13 24 0 24C13 24 22 8 19-18L9-7L0-26L-9-7Z" fill="#e29a86"/>
+      <path d="M0-26C-13-10-12 14 0 24C12 14 13-10 0-26Z" fill="#ecb19c"/>
+    </g>
+    <g id="puff">
+      <path d="M0 22L0 0M0 12L-13-4M0 14L14-2" fill="none" stroke="#8fa07c" stroke-width="1.6"/>
+      <g fill="#fffdf8" stroke="#d9c8b0" stroke-width="1">
+        <circle cx="0" cy="-4" r="6"/><circle cx="-14" cy="-7" r="5.5"/><circle cx="15" cy="-5" r="5.5"/>
+        <circle cx="-7" cy="4" r="4.5"/><circle cx="8" cy="6" r="4.5"/><circle cx="7" cy="-15" r="4"/><circle cx="-8" cy="-17" r="3.5"/>
+      </g>
+    </g>
+    <path id="leaf" d="M0 0C10-18 34-22 48-12C36 6 14 10 0 0Z" fill="#93a57f"/>
+  </defs>
+</svg>
+
+<header class="wrap hero">
+  <div>
+    <p class="where">망원동 골목의 작은 꽃집</p>
+    <h1>봄결</h1>
+    <p class="intro">매일 아침 양재 꽃시장에서 들여온 제철 꽃으로, 받는 사람을 떠올리며 한 다발씩 묶어요.</p>
+    <p><span class="status" id="status" role="status">영업시간 화~금 10–20시 · 토·일 11–18시</span></p>
+    <p><a class="btn" href="tel:02-000-0000">전화하기 02-000-0000</a></p>
+  </div>
+
+  <svg viewBox="0 0 400 460" role="img" aria-label="장미와 튤립, 안개꽃을 종이에 싸서 리본으로 묶은 꽃다발 그림">
+    <ellipse cx="200" cy="200" rx="180" ry="190" fill="#f4e6d6"/>
+    <g stroke="#7f9270" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M200 320C170 240 130 200 110 160M200 320C190 230 170 160 160 105M200 320C210 220 230 160 240 100M200 320C230 240 270 200 290 165M200 320C200 260 200 220 200 185"/>
+    </g>
+    <use href="#leaf" transform="translate(140 235) rotate(195) scale(1.5)"/>
+    <use href="#leaf" transform="translate(258 235) rotate(-18) scale(1.5)"/>
+    <use href="#leaf" transform="translate(180 150) rotate(240) scale(1.1)"/>
+    <use href="#puff" transform="translate(92 204) scale(1.5)"/>
+    <use href="#puff" transform="translate(205 85) scale(1.6)"/>
+    <use href="#puff" transform="translate(312 212) scale(1.5)"/>
+    <use href="#tulip" transform="translate(160 102) rotate(-14) scale(1.35)"/>
+    <use href="#tulip" transform="translate(294 158) rotate(28) scale(1.3)"/>
+    <use href="#rose" transform="translate(112 154) scale(1.3)"/>
+    <use href="#rose" transform="translate(242 118) scale(1.35)"/>
+    <use href="#rose" transform="translate(196 186) scale(1.7)"/>
+    <use href="#rose" transform="translate(140 232) scale(1.15)"/>
+    <use href="#rose" transform="translate(258 222) scale(1.25)"/>
+    <use href="#puff" transform="translate(202 250) scale(1.1)"/>
+    <!-- 포장지 -->
+    <path d="M82 222L200 440L200 292C160 282 118 262 82 222Z" fill="#e8d3b4"/>
+    <path d="M318 222L200 440L200 292C240 282 282 262 318 222Z" fill="#dfc6a2"/>
+    <path d="M112 250L200 440L288 250C252 298 226 312 200 312C172 312 142 294 112 250Z" fill="#efdfc4"/>
+    <!-- 리본 -->
+    <g fill="#a85465">
+      <path d="M200 358C172 330 144 338 150 358C156 378 182 370 200 358Z"/>
+      <path d="M200 358C228 330 256 338 250 358C244 378 218 370 200 358Z"/>
+      <path d="M196 362L170 416L185 411L192 424L204 364Z"/>
+      <path d="M204 362L232 412L217 409L212 423L196 364Z"/>
+      <circle cx="200" cy="358" r="10" fill="#8f3f50"/>
+    </g>
+  </svg>
+</header>
+
+<main>
+  <section class="wrap">
+    <h2>오늘의 꽃다발</h2>
+    <ul class="bouquets">
+      <li>
+        <svg viewBox="0 0 150 180" role="img" aria-label="작은 장미 다발 그림">
+          <path d="M75 140L45 65M75 140L75 45M75 140L106 68" stroke="#7f9270" stroke-width="3" fill="none"/>
+          <use href="#leaf" transform="translate(58 92) rotate(200) scale(.8)"/>
+          <use href="#leaf" transform="translate(94 94) rotate(-16) scale(.8)"/>
+          <use href="#rose" transform="translate(45 66)"/>
+          <use href="#rose" transform="translate(106 68)"/>
+          <use href="#rose" transform="translate(75 46) scale(1.1)"/>
+          <path d="M35 92L75 172L115 92Q75 118 35 92Z" fill="#ead7b9"/>
+          <path d="M58 136Q75 144 92 136L88 146Q75 151 62 146Z" fill="#a85465"/>
+        </svg>
+        <h3>작은 장미 다발</h3>
+        <p class="price">25,000원</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 150 180" role="img" aria-label="제철 튤립 다발 그림">
+          <path d="M75 140Q55 90 40 55M75 140V40M75 140Q95 90 112 56" stroke="#7f9270" stroke-width="3.5" fill="none"/>
+          <use href="#leaf" transform="translate(70 125) rotate(232) scale(1.3 .8)"/>
+          <use href="#leaf" transform="translate(80 125) rotate(-52) scale(1.3 .8)"/>
+          <use href="#tulip" transform="translate(40 52) rotate(-20)"/>
+          <use href="#tulip" transform="translate(112 53) rotate(20)"/>
+          <use href="#tulip" transform="translate(75 36) scale(1.15)"/>
+          <path d="M40 98L75 172L110 98Q75 120 40 98Z" fill="#ead7b9"/>
+          <path d="M58 136Q75 144 92 136L88 146Q75 151 62 146Z" fill="#a85465"/>
+        </svg>
+        <h3>제철 튤립 다발</h3>
+        <p class="price">32,000원</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 150 180" role="img" aria-label="안개꽃 한 아름 그림">
+          <path d="M75 140L35 68M75 140L55 45M75 140L95 42M75 140L116 70M75 140V75" stroke="#8fa07c" stroke-width="2" fill="none"/>
+          <use href="#puff" transform="translate(32 68) rotate(-25)"/>
+          <use href="#puff" transform="translate(55 42) scale(1.1)"/>
+          <use href="#puff" transform="translate(98 41) scale(1.1)"/>
+          <use href="#puff" transform="translate(118 70) rotate(25)"/>
+          <use href="#puff" transform="translate(76 66) scale(1.2)"/>
+          <use href="#puff" transform="translate(52 88)"/>
+          <use href="#puff" transform="translate(100 88)"/>
+          <path d="M34 98L75 172L116 98Q75 122 34 98Z" fill="#ead7b9"/>
+          <path d="M58 136Q75 144 92 136L88 146Q75 151 62 146Z" fill="#a85465"/>
+        </svg>
+        <h3>안개꽃 한 아름</h3>
+        <p class="price">18,000원</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <h2>찾아오시는 길</h2>
+    <div class="info">
+      <div>
+        <h3>영업시간</h3>
+        <dl>
+          <div><dt>화 ~ 금</dt><dd>10:00 ~ 20:00</dd></div>
+          <div><dt>토 · 일</dt><dd>11:00 ~ 18:00</dd></div>
+          <div><dt>월요일</dt><dd>휴무</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>위치</h3>
+        <p>서울 마포구 망원동<br>망원역 2번 출구에서 걸어서 5분</p>
+        <p>전화 <a href="tel:02-000-0000" style="color:var(--rose)">02-000-0000</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap order">
+    <h2>예약 · 배달</h2>
+    <p>하루 전에 전화로 예약하시면 원하는 색으로 묶어 드려요.<br>배달은 망원·합정만 가능하고, 배달비는 5,000원이에요.</p>
+    <a class="btn" href="tel:02-000-0000">전화로 예약하기</a>
+  </section>
+</main>
+
+<footer>봄결 · 서울 마포구 망원동 · 02-000-0000</footer>
+
+<div class="call-bar"><a class="btn" href="tel:02-000-0000">전화하기 02-000-0000</a></div>
+
+<script>
+  // 요일별 영업시간 (0 = 일요일). null 은 휴무
+  var HOURS = [[11, 18], null, [10, 20], [10, 20], [10, 20], [10, 20], [11, 18]];
+  var DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+  // 방문자가 어디에 있든 한국 시간으로 판단 (한국은 UTC+9, 서머타임 없음)
+  function shopStatus(now) {
+    var kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+    var day = kst.getUTCDay();
+    var minutes = kst.getUTCHours() * 60 + kst.getUTCMinutes();
+    var today = HOURS[day];
+
+    if (today && minutes >= today[0] * 60 && minutes < today[1] * 60) {
+      return { open: true, text: "지금 영업 중 · " + today[1] + ":00까지" };
+    }
+    if (today && minutes < today[0] * 60) {
+      return { open: false, text: "영업 전 · 오늘 " + today[0] + ":00에 열어요" };
+    }
+    var next = (day + 1) % 7;
+    var ahead = 1;
+    while (!HOURS[next]) { next = (next + 1) % 7; ahead++; }
+    var when = ahead === 1 ? "내일" : DAYS[next] + "요일";
+    var head = today ? "영업 종료" : "오늘은 휴무";
+    return { open: false, text: head + " · " + when + " " + HOURS[next][0] + ":00에 열어요" };
+  }
+
+  function showStatus() {
+    var result = shopStatus(new Date());
+    var el = document.getElementById("status");
+    el.textContent = result.text;
+    el.classList.toggle("open", result.open);
+  }
+
+  showStatus();
+  setInterval(showStatus, 30000);
+  document.addEventListener("visibilitychange", showStatus);
+</script>
+</body>
+</html>
